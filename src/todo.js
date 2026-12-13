@@ -34,7 +34,7 @@ export function removeTask(tasks, title) {
 
 // TODO: вернуть задачу с этим названием или undefined.
 export function findTask(tasks, title) {
-  throw new Error("Не реализовано");
+  return tasks.find((t) => t.title === title);
 }
 
 // TODO: вернуть число невыполненных задач.
