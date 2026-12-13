@@ -4,7 +4,7 @@ import {
   toggleTask,
   addTask,
   removeTask,
-  // findTask,
+  findTask,
   // countActive,
   // summarizeTasks,
   // loadTasks,
@@ -125,5 +125,19 @@ describe("removeTask", () => {
       { title: "Молоко", done: true },
     ]);
     expect(result).not.toBe(tasks);
+  });
+});
+
+describe("findTask", () => {
+  test("находит задачу по названию", () => {
+    expect(findTask(tasks, "Хлеб")).toEqual({ title: "Хлеб", done: false });
+  });
+
+  test("находит выполненную задачу", () => {
+    expect(findTask(tasks, "Молоко")).toBeDefined();
+  });
+
+  test("возвращает undefined, если задачи нет", () => {
+    expect(findTask(tasks, "Банан")).toBeUndefined();
   });
 });
