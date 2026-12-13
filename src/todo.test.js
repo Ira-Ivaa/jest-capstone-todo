@@ -1,7 +1,7 @@
 import {
   createTask,
   // раскомментируйте по мере реализации:
-  // toggleTask,
+  toggleTask,
   // addTask,
   // removeTask,
   // findTask,
@@ -23,7 +23,7 @@ describe("createTask", () => {
     "бросает ошибку на входе %p",
     (bad) => {
       expect(() => createTask(bad)).toThrow("Название задачи обязательно");
-    }
+    },
   );
 });
 
@@ -44,3 +44,29 @@ describe("createTask", () => {
 //                   отдельно проверьте задержку ПО УМОЛЧАНИЮ (вызов без delay) — иначе
 //                   ветка default-параметра останется непокрытой!
 // ============================================================
+
+describe("toggleTask", () => {
+  test("переключает активную задачу в выполненную", () => {
+    expect(toggleTask({ title: "Хлеб", done: false })).toEqual({
+      title: "Хлеб",
+      done: true,
+    });
+  });
+
+  test("переключает выполненную задачу обратно в активную", () => {
+    expect(toggleTask({ title: "Хлеб", done: true })).toEqual({
+      title: "Хлеб",
+      done: false,
+    });
+  });
+
+  test("не мутирует исходную задачу", () => {
+    const task = { title: "Хлеб", done: false };
+    const result = toggleTask(task);
+    expect(task).toEqual({
+      title: "Хлеб",
+      done: false,
+    });
+    expect(result).not.toBe(task);
+  });
+});
