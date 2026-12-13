@@ -11,6 +11,15 @@ import {
   // scheduleAutosave,
 } from "./todo";
 
+let tasks;
+
+beforeEach(() => {
+  tasks = [
+    { title: "Хлеб", done: false },
+    { title: "Молоко", done: true },
+  ];
+});
+
 // ============================================================
 // ОБРАЗЕЦ: так тестируется createTask. Повторите приём для остальных.
 // ============================================================
@@ -72,25 +81,25 @@ describe("toggleTask", () => {
 });
 
 describe("addTask", () => {
-  let tasks = [{ title: "Хлеб", done: false }];
   test("добавляет новую задачу", () => {
-    expect(addTask(tasks, "Молоко")).toEqual([
+    expect(addTask(tasks, "Банан")).toEqual([
       ...tasks,
-      { title: "Молоко", done: false },
+      { title: "Банан", done: false },
     ]);
   });
 
   test("не мутирует исходные задачи", () => {
-    let tasks = [{ title: "Хлеб", done: false }];
-    const result = addTask(tasks, "Молоко");
-    expect(tasks).toEqual([{ title: "Хлеб", done: false }]);
+    const result = addTask(tasks, "Банан");
+    expect(tasks).toEqual([
+      { title: "Хлеб", done: false },
+      { title: "Молоко", done: true },
+    ]);
     expect(result).not.toBe(tasks);
   });
 
   test.each([[""], [null], [undefined]])(
     "бросает ошибку на входе %p",
     (bad) => {
-      let tasks = [{ title: "Хлеб", done: false }];
       expect(() => addTask(tasks, bad)).toThrow("Название задачи обязательно");
     },
   );
@@ -98,30 +107,18 @@ describe("addTask", () => {
 
 describe("removeTask", () => {
   test("удаляет задачу", () => {
-    let tasks = [
-      { title: "Хлеб", done: false },
-      { title: "Молоко", done: true },
-    ];
     expect(removeTask(tasks, "Молоко")).toEqual([
       { title: "Хлеб", done: false },
     ]);
   });
 
   test("бросает ошибку для несуществующей задачи", () => {
-    let tasks = [
-      { title: "Хлеб", done: false },
-      { title: "Молоко", done: true },
-    ];
     expect(() => removeTask(tasks, "Банан")).toThrow(
       "Такой задачи не существует",
     );
   });
 
   test("не мутирует исходные задачи", () => {
-    let tasks = [
-      { title: "Хлеб", done: false },
-      { title: "Молоко", done: true },
-    ];
     const result = removeTask(tasks, "Молоко");
     expect(tasks).toEqual([
       { title: "Хлеб", done: false },
