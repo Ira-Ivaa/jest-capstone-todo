@@ -5,7 +5,7 @@ import {
   addTask,
   removeTask,
   findTask,
-  // countActive,
+  countActive,
   // summarizeTasks,
   // loadTasks,
   // scheduleAutosave,
@@ -139,5 +139,20 @@ describe("findTask", () => {
 
   test("возвращает undefined, если задачи нет", () => {
     expect(findTask(tasks, "Банан")).toBeUndefined();
+  });
+});
+
+describe("countActive", () => {
+  test("возвращает число невыполненных задач", () => {
+    const list = [
+      { title: "Хлеб", done: false },
+      { title: "Молоко", done: false },
+      { title: "Банан", done: true },
+    ];
+    expect(countActive(list)).toBe(2);
+  });
+
+  test("пустой список возвращает 0", () => {
+    expect(countActive([])).toBe(0);
   });
 });
