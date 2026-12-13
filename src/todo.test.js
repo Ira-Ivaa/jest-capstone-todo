@@ -1,10 +1,9 @@
 import {
-  addTask,
   createTask,
   // раскомментируйте по мере реализации:
   toggleTask,
-  // addTask,
-  // removeTask,
+  addTask,
+  removeTask,
   // findTask,
   // countActive,
   // summarizeTasks,
@@ -95,4 +94,39 @@ describe("addTask", () => {
       expect(() => addTask(tasks, bad)).toThrow("Название задачи обязательно");
     },
   );
+});
+
+describe("removeTask", () => {
+  test("удаляет задачу", () => {
+    let tasks = [
+      { title: "Хлеб", done: false },
+      { title: "Молоко", done: true },
+    ];
+    expect(removeTask(tasks, "Молоко")).toEqual([
+      { title: "Хлеб", done: false },
+    ]);
+  });
+
+  test("бросает ошибку для несуществующей задачи", () => {
+    let tasks = [
+      { title: "Хлеб", done: false },
+      { title: "Молоко", done: true },
+    ];
+    expect(() => removeTask(tasks, "Банан")).toThrow(
+      "Такой задачи не существует",
+    );
+  });
+
+  test("не мутирует исходные задачи", () => {
+    let tasks = [
+      { title: "Хлеб", done: false },
+      { title: "Молоко", done: true },
+    ];
+    const result = removeTask(tasks, "Молоко");
+    expect(tasks).toEqual([
+      { title: "Хлеб", done: false },
+      { title: "Молоко", done: true },
+    ]);
+    expect(result).not.toBe(tasks);
+  });
 });
