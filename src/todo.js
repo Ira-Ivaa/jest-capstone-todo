@@ -44,7 +44,13 @@ export function countActive(tasks) {
 
 // TODO: вернуть объект { total, active, done, titles }.
 export function summarizeTasks(tasks) {
-  throw new Error("Не реализовано");
+  const active = countActive(tasks);
+  return {
+    total: tasks.length,
+    active: active,
+    done: tasks.length - active,
+    titles: tasks.map((t) => t.title),
+  };
 }
 
 // TODO (async): взять api.fetchTitles() -> массив названий,
