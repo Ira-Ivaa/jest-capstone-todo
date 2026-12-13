@@ -16,7 +16,7 @@ export function createTask(title) {
 
 // TODO: вернуть КОПИЮ задачи с инвертированным done (исходную не менять).
 export function toggleTask(task) {
-  throw new Error("Не реализовано");
+  return { ...task, done: !task.done };
 }
 
 // TODO: вернуть НОВЫЙ массив с добавленной задачей (используйте createTask).
