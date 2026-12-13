@@ -21,7 +21,7 @@ export function toggleTask(task) {
 
 // TODO: вернуть НОВЫЙ массив с добавленной задачей (используйте createTask).
 export function addTask(tasks, title) {
-  throw new Error("Не реализовано");
+  return [...tasks, createTask(title)];
 }
 
 // TODO: вернуть НОВЫЙ массив без задачи с этим названием.
