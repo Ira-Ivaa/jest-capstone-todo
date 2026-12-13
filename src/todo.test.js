@@ -6,7 +6,7 @@ import {
   removeTask,
   findTask,
   countActive,
-  // summarizeTasks,
+  summarizeTasks,
   // loadTasks,
   // scheduleAutosave,
 } from "./todo";
@@ -154,5 +154,34 @@ describe("countActive", () => {
 
   test("пустой список возвращает 0", () => {
     expect(countActive([])).toBe(0);
+  });
+});
+
+describe("summarizeTasks", () => {
+  test("возвращает сводку по задачам", () => {
+    expect(summarizeTasks(tasks)).toMatchSnapshot();
+  });
+
+  test("считает активные и выполненные задачи отдельно", () => {
+    const list = [
+      { title: "Хлеб", done: false },
+      { title: "Молоко", done: false },
+      { title: "Банан", done: true },
+    ];
+    expect(summarizeTasks(list)).toEqual({
+      total: 3,
+      active: 2,
+      done: 1,
+      titles: ["Хлеб", "Молоко", "Банан"],
+    });
+  });
+
+  test("сводка пустого списка", () => {
+    expect(summarizeTasks([])).toEqual({
+      total: 0,
+      active: 0,
+      done: 0,
+      titles: [],
+    });
   });
 });
