@@ -1,4 +1,5 @@
 import {
+  addTask,
   createTask,
   // раскомментируйте по мере реализации:
   toggleTask,
@@ -69,4 +70,29 @@ describe("toggleTask", () => {
     });
     expect(result).not.toBe(task);
   });
+});
+
+describe("addTask", () => {
+  let tasks = [{ title: "Хлеб", done: false }];
+  test("добавляет новую задачу", () => {
+    expect(addTask(tasks, "Молоко")).toEqual([
+      ...tasks,
+      { title: "Молоко", done: false },
+    ]);
+  });
+
+  test("не мутирует исходные задачи", () => {
+    let tasks = [{ title: "Хлеб", done: false }];
+    const result = addTask(tasks, "Молоко");
+    expect(tasks).toEqual([{ title: "Хлеб", done: false }]);
+    expect(result).not.toBe(tasks);
+  });
+
+  test.each([[""], [null], [undefined]])(
+    "бросает ошибку на входе %p",
+    (bad) => {
+      let tasks = [{ title: "Хлеб", done: false }];
+      expect(() => addTask(tasks, bad)).toThrow("Название задачи обязательно");
+    },
+  );
 });
