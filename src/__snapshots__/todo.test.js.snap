@@ -2,12 +2,13 @@
 
 exports[`summarizeTasks возвращает сводку по задачам 1`] = `
 {
-  "active": 1,
+  "active": 2,
   "done": 1,
   "titles": [
     "Хлеб",
     "Молоко",
+    "Банан",
   ],
-  "total": 2,
+  "total": 3,
 }
 `;

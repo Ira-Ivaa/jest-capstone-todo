@@ -16,7 +16,8 @@ let tasks;
 beforeEach(() => {
   tasks = [
     { title: "Хлеб", done: false },
-    { title: "Молоко", done: true },
+    { title: "Молоко", done: false },
+    { title: "Банан", done: true },
   ];
 });
 
@@ -82,17 +83,18 @@ describe("toggleTask", () => {
 
 describe("addTask", () => {
   test("добавляет новую задачу", () => {
-    expect(addTask(tasks, "Банан")).toEqual([
+    expect(addTask(tasks, "Яйцо")).toEqual([
       ...tasks,
-      { title: "Банан", done: false },
+      { title: "Яйцо", done: false },
     ]);
   });
 
   test("не мутирует исходные задачи", () => {
-    const result = addTask(tasks, "Банан");
+    const result = addTask(tasks, "Яйцо");
     expect(tasks).toEqual([
       { title: "Хлеб", done: false },
-      { title: "Молоко", done: true },
+      { title: "Молоко", done: false },
+      { title: "Банан", done: true },
     ]);
     expect(result).not.toBe(tasks);
   });
@@ -109,11 +111,12 @@ describe("removeTask", () => {
   test("удаляет задачу", () => {
     expect(removeTask(tasks, "Молоко")).toEqual([
       { title: "Хлеб", done: false },
+      { title: "Банан", done: true },
     ]);
   });
 
   test("бросает ошибку для несуществующей задачи", () => {
-    expect(() => removeTask(tasks, "Банан")).toThrow(
+    expect(() => removeTask(tasks, "Яйцо")).toThrow(
       "Такой задачи не существует",
     );
   });
@@ -122,7 +125,8 @@ describe("removeTask", () => {
     const result = removeTask(tasks, "Молоко");
     expect(tasks).toEqual([
       { title: "Хлеб", done: false },
-      { title: "Молоко", done: true },
+      { title: "Молоко", done: false },
+      { title: "Банан", done: true },
     ]);
     expect(result).not.toBe(tasks);
   });
@@ -134,22 +138,17 @@ describe("findTask", () => {
   });
 
   test("находит выполненную задачу", () => {
-    expect(findTask(tasks, "Молоко")).toBeDefined();
+    expect(findTask(tasks, "Банан")).toBeDefined();
   });
 
   test("возвращает undefined, если задачи нет", () => {
-    expect(findTask(tasks, "Банан")).toBeUndefined();
+    expect(findTask(tasks, "Яйцо")).toBeUndefined();
   });
 });
 
 describe("countActive", () => {
   test("возвращает число невыполненных задач", () => {
-    const list = [
-      { title: "Хлеб", done: false },
-      { title: "Молоко", done: false },
-      { title: "Банан", done: true },
-    ];
-    expect(countActive(list)).toBe(2);
+    expect(countActive(tasks)).toBe(2);
   });
 
   test("пустой список возвращает 0", () => {
@@ -163,12 +162,7 @@ describe("summarizeTasks", () => {
   });
 
   test("считает активные и выполненные задачи отдельно", () => {
-    const list = [
-      { title: "Хлеб", done: false },
-      { title: "Молоко", done: false },
-      { title: "Банан", done: true },
-    ];
-    expect(summarizeTasks(list)).toEqual({
+    expect(summarizeTasks(tasks)).toEqual({
       total: 3,
       active: 2,
       done: 1,
