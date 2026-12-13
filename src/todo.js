@@ -39,7 +39,7 @@ export function findTask(tasks, title) {
 
 // TODO: вернуть число невыполненных задач.
 export function countActive(tasks) {
-  throw new Error("Не реализовано");
+  return tasks.filter((t) => !t.done).length;
 }
 
 // TODO: вернуть объект { total, active, done, titles }.
