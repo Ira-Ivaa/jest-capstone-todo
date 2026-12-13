@@ -26,7 +26,7 @@ export function addTask(tasks, title) {
 
 // TODO: вернуть НОВЫЙ массив без задачи с этим названием.
 export function removeTask(tasks, title) {
-  if (!tasks.some((t) => t.title === title)) {
+  if (!findTask(tasks, title)) {
     throw new Error("Такой задачи не существует");
   }
   return tasks.filter((t) => t.title !== title);
