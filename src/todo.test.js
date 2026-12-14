@@ -8,7 +8,7 @@ import {
   countActive,
   summarizeTasks,
   loadTasks,
-  // scheduleAutosave,
+  scheduleAutosave,
 } from "./todo";
 
 let tasks;
@@ -201,5 +201,53 @@ describe("loadTasks", () => {
     };
 
     await expect(loadTasks(api)).rejects.toThrow("Сеть недоступна");
+  });
+});
+
+describe("scheduleAutosave", () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  test("сохраняет задачи через заданную задержку", () => {
+    const storage = { save: jest.fn() };
+
+    scheduleAutosave(storage, tasks, 500);
+
+    expect(storage.save).not.toHaveBeenCalled();
+
+    jest.advanceTimersByTime(499);
+    expect(storage.save).not.toHaveBeenCalled();
+
+    jest.advanceTimersByTime(1);
+    expect(storage.save).toHaveBeenCalledWith(tasks);
+    expect(storage.save).toHaveBeenCalledTimes(1);
+  });
+
+  test("по умолчанию сохраняет через 1000 мс", () => {
+    const storage = { save: jest.fn() };
+
+    scheduleAutosave(storage, tasks);
+
+    jest.advanceTimersByTime(999);
+    expect(storage.save).not.toHaveBeenCalled();
+
+    jest.advanceTimersByTime(1);
+    expect(storage.save).toHaveBeenCalledWith(tasks);
+  });
+
+  test("возвращает id таймера, которым можно отменить сохранение", () => {
+    const storage = { save: jest.fn() };
+
+    const id = scheduleAutosave(storage, tasks, 500);
+    expect(id).toBeDefined();
+
+    clearTimeout(id);
+    jest.advanceTimersByTime(500);
+    expect(storage.save).not.toHaveBeenCalled();
   });
 });
