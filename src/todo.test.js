@@ -7,7 +7,7 @@ import {
   findTask,
   countActive,
   summarizeTasks,
-  // loadTasks,
+  loadTasks,
   // scheduleAutosave,
 } from "./todo";
 
@@ -177,5 +177,29 @@ describe("summarizeTasks", () => {
       done: 0,
       titles: [],
     });
+  });
+});
+
+describe("loadTasks", () => {
+  test("загружает задачи из api", async () => {
+    const api = {
+      fetchTitles: jest.fn().mockResolvedValue(["Хлеб", "Молоко"]),
+    };
+
+    const result = await loadTasks(api);
+    expect(result).toEqual([
+      { title: "Хлеб", done: false },
+      { title: "Молоко", done: false },
+    ]);
+
+    expect(api.fetchTitles).toHaveBeenCalledTimes(1);
+  });
+
+  test("пробрасывает ошибку сети", async () => {
+    const api = {
+      fetchTitles: jest.fn().mockRejectedValue(new Error("Сеть недоступна")),
+    };
+
+    await expect(loadTasks(api)).rejects.toThrow("Сеть недоступна");
   });
 });
