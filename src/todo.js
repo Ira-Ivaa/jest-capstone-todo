@@ -63,5 +63,5 @@ export async function loadTasks(api) {
 // TODO: запланировать storage.save(tasks) через delay мс (по умолчанию 1000).
 // Вернуть id таймера.
 export function scheduleAutosave(storage, tasks, delay = 1000) {
-  throw new Error("Не реализовано");
+  return setTimeout(() => storage.save(tasks), delay);
 }
