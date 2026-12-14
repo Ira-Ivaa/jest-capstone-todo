@@ -56,7 +56,8 @@ export function summarizeTasks(tasks) {
 // TODO (async): взять api.fetchTitles() -> массив названий,
 // вернуть массив задач. Ошибку сети пробросить.
 export async function loadTasks(api) {
-  throw new Error("Не реализовано");
+  const titles = await api.fetchTitles();
+  return titles.map((title) => createTask(title));
 }
 
 // TODO: запланировать storage.save(tasks) через delay мс (по умолчанию 1000).
