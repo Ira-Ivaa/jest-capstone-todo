@@ -29,14 +29,14 @@ npm run test:coverage # тесты + отчёт о покрытии
 - Параметризованные тесты (`test.each`)
 - Проверка иммутабельности
 - Моки зависимостей (`jest.fn`, `toHaveBeenCalledWith`)
-- Асинхронные тесты (`async/await`, `resolves`, `rejects`)
+- Асинхронные тесты (`async/await`,`rejects`)
 - Виртуальное время (`useFakeTimers`, `advanceTimersByTime`)
 - Снимки (`toMatchSnapshot`)
 - Порог покрытия (`coverageThreshold`)
 
 ## Покрытие
 
-<!-- Вставьте сюда скриншот таблицы покрытия из `npm run test:coverage` -->
+![Таблица покрытия: 100% по всем метрикам](docs/coverage.png)
 
 ---
 
